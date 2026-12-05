@@ -13,4 +13,7 @@ class PostController extends Controller
             "posts" => Post::withCount("comments")->latest()->get()
         ]);
     }
+    public function show(Post $post){
+        return view("post", ["post"=>$post]);
+    }
 }
