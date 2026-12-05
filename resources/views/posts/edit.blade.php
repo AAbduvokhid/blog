@@ -1,4 +1,5 @@
 @extends("layouts.app")
+@section('title',"Edit Post")
 @section("content")
 <form action="{{route('posts.update',$post)}}" method="POST">
     @method('PUT')

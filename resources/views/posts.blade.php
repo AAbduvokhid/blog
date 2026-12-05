@@ -1,4 +1,6 @@
+
 @extends('layouts.app')
+@section('title',"Posts")
 @section('content')
     <a href="{{route("posts.create")}}">New post</a>
     @foreach($posts as $post)

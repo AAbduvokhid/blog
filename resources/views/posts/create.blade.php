@@ -1,4 +1,6 @@
+
 @extends("layouts.app")
+@section('title',"New post")
 @section('content')
 <form action="{{route("posts.store")}}" method="POST">
     @csrf
@@ -7,7 +9,7 @@
     <p>{{ $message }}</p>
     @enderror
 
-    <textarea name="body"> {{old('body')}} </textarea>
+    <textarea name="body">{{old('body')}}</textarea>
     @error('body')
     <p>{{$message}}</p>
     @enderror
