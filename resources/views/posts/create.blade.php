@@ -1,3 +1,5 @@
+@extends("layouts.app")
+@section('content')
 <form action="{{route("posts.store")}}" method="POST">
     @csrf
     <input type="text" name="title" value="{{old('title')}}">
@@ -11,3 +13,4 @@
     @enderror
     <button type="submit">Add</button>
 </form>
+@endsection

@@ -1,3 +1,5 @@
+@extends("layouts.app")
+@section("content")
 <form action="{{route('posts.update',$post)}}" method="POST">
     @method('PUT')
     @csrf
@@ -11,3 +13,4 @@
     @enderror
     <button type="submit">Update</button>
 </form>
+@endsection

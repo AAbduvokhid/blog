@@ -1,3 +1,5 @@
+@extends("layouts.app")
+@section("content")
 <a href="{{route("posts.index")}}">Back to posts</a>
 <h1>{{$post->title}}</h1>
 <p>{{$post->body}}</p>
@@ -18,3 +20,4 @@ Comments:
 
     <button type="submit">Send</button>
 </form>
+@endsection
