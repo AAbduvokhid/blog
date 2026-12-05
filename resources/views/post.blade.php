@@ -1,4 +1,4 @@
-<a href="{{route("posts.index")}}">Back to pots</a>
+<a href="{{route("posts.index")}}">Back to posts</a>
 <h1>{{$post->title}}</h1>
 <p>{{$post->body}}</p>
 Comments:
