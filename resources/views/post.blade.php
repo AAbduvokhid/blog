@@ -8,4 +8,13 @@ Comments:
     <p>No comments yet</p>
 @endforelse
 
+<form action="{{route("comments.store",$post)}}" method="POST">
+    @csrf
 
+    <textarea name="body">{{ old("body") }}</textarea>
+    @error('body')
+    <p>{{$message}}</p>
+    @enderror
+
+    <button type="submit">Send</button>
+</form>
