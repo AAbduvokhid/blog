@@ -8,14 +8,14 @@ class PostController extends Controller
 {
     public function index()
     {
-        return view('posts', [
+        return view('posts.posts', [
             'posts' => Post::withCount('comments')->latest()->get()
         ]);
     }
 
     public function show(Post $post)
     {
-        return view('post', ['post' => $post]);
+        return view('posts.post', ['post' => $post]);
     }
 
     public function create()

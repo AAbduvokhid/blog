@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
@@ -14,5 +15,7 @@ Route::get("/posts/{post}", [PostController::class, "show"])->name("posts.show")
 Route::post("/posts/{post}/comment", [CommentController::class, "store"])->name("comments.store");
 Route::get("posts/{post}/edit", [PostController::class, "edit"])->name("posts.edit");
 Route::put("posts/{post}/update", [PostController::class, "update"])->name("posts.update");
-Route::delete("/posts/{post}",[PostController::class, "destroy"])->name("posts.destroy");
+Route::delete("/posts/{post}", [PostController::class, "destroy"])->name("posts.destroy");
 
+Route::get("/register", [AuthController::class, "showRegister"])->name("register");
+Route::post("/register", [AuthController::class, "register"])->name("register.store");
