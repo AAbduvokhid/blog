@@ -2,7 +2,8 @@
 @section('title',$post->title)
 @section("content")
     <a href="{{route("posts.index")}}">Back to posts</a>
-    <h1>{{$post->title}}</h1>
+    <h1>By {{$post->user?->name ?? "Unknown author"}}</h1>
+    <h3>{{$post->title}}</h3>
     <p>{{$post->body}}</p>
     Comments:
     @forelse($post->comments as $comment)

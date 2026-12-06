@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\Post;
@@ -25,23 +26,26 @@ class PostController extends Controller
 
     public function store(Request $request)
     {
+
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'body' => 'required|string|max:500',
         ]);
-
-        $post = Post::create($validated);
+        $post = auth()->user()->posts()->create($validated);
+        // $post = Post::create($validated);
 
         return redirect()->route('posts.show', $post);
     }
 
     public function edit(Post $post)
     {
+        abort_if($post->user_id !== auth()->id(), 403);
         return view('posts.edit', ['post' => $post]);
     }
 
     public function update(Request $request, Post $post)
     {
+        abort_if($post->user_id !== auth()->id(), 403);
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'body' => 'required|string|max:500',
@@ -54,6 +58,7 @@ class PostController extends Controller
 
     public function destroy(Post $post)
     {
+        abort_if($post->user_id !== auth()->id(), 403);
         $post->delete();
 
         return redirect()->route('posts.index');
