@@ -17,5 +17,6 @@
         <input type="password" name="password_confirmation" placeholder="Repeat password">
 
         <button type="submit">Register</button>
+
     </form>
 @endsection
