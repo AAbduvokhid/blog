@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Post;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class PostController extends Controller
 {
@@ -39,13 +40,14 @@ class PostController extends Controller
 
     public function edit(Post $post)
     {
-        abort_if($post->user_id !== auth()->id(), 403);
+        //abort_if($post->user_id !== auth()->id(), 403);
+        Gate::authorize('update', $post);
         return view('posts.edit', ['post' => $post]);
     }
 
     public function update(Request $request, Post $post)
     {
-        abort_if($post->user_id !== auth()->id(), 403);
+        Gate::authorize("update", $post);
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'body' => 'required|string|max:500',
@@ -58,7 +60,7 @@ class PostController extends Controller
 
     public function destroy(Post $post)
     {
-        abort_if($post->user_id !== auth()->id(), 403);
+        Gate::authorize("delete", $post);
         $post->delete();
 
         return redirect()->route('posts.index');
