@@ -2,8 +2,10 @@
 
 use App\Http\Resources\PostResource;
 use App\Models\Post;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Hash;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -31,4 +33,19 @@ Route::get("/posts/{post}", function (Post $post) {
 Route::get('/posts/{post}/', function (Post $post) {
     $post->load(['user', 'comments'])->loadCount('comments');
     return new PostResource($post);
+});
+
+Route::post("/login", function (Request $request) {
+    $data = $request->validate([
+        'email' => 'required|email',
+        'password' => 'required'
+    ]);
+
+    $user = User::where("email", $data['email'])->first();
+
+    if (!$user || !Hash::check($data['password'], $user->password)) {
+        return response()->json(['message' => "Wrong email or password"],401);
+    }
+
+    return response()->json(['message' => 'Login ok']);
 });
