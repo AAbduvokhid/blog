@@ -20,6 +20,7 @@ class PostResource extends JsonResource
             'body'=>$this->body,
             'author'=>$this->user?->name,
             'total_comments'=>$this->comments_count,
+            'body'=>CommentResource::collection($this->whenLoaded('comments')),
         ];
 
     }

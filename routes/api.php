@@ -27,3 +27,8 @@ Route::get('/posts/{post}', function (Post $post) {
     $post->load('user')->loadCount('comments');
     return new PostResource($post);
 });
+
+Route::get('/posts/{post}/', function (Post $post) {
+    $post->load(['user', 'comments'])->loadCount('comments');
+    return new PostResource($post);
+});
