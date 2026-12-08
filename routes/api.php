@@ -44,8 +44,17 @@ Route::post("/login", function (Request $request) {
     $user = User::where("email", $data['email'])->first();
 
     if (!$user || !Hash::check($data['password'], $user->password)) {
-        return response()->json(['message' => "Wrong email or password"],401);
+        return response()->json(['message' => "Wrong email or password"], 401);
     }
-
-    return response()->json(['message' => 'Login ok']);
+    $token = $user->createToken("vue")->plainTextToken;
+    return response()->json(['token' => $token]);
 });
+Route::post("/posts/{post}/comments", function (Post $post, Request $request) {
+
+    $validated = $request->validate([
+        'body' => 'required|string|max:500'
+    ]);
+    $post->comments()->create($validated);
+    return (new PostResource($post))->response()->setStatusCode(201);
+
+})->middleware('auth:sanctum');
