@@ -15,12 +15,12 @@ class PostResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id'=>$this->id,
-            'title'=>$this->title,
-            'body'=>$this->body,
-            'author'=>$this->user?->name,
-            'total_comments'=>$this->comments_count,
-            'body'=>CommentResource::collection($this->whenLoaded('comments')),
+            'id' => $this->id,
+            'title' => $this->title,
+            'body' => $this->body,
+            'author' => $this->user?->name,
+            'total_comments' => $this->comments_count,
+            'comments' => CommentResource::collection($this->whenLoaded('comments')),
         ];
 
     }

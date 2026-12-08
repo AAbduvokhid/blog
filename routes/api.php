@@ -22,11 +22,11 @@ Route::get('/posts', function () {
 Route::get("/posts/{post}", function (Post $post) {
     return $post;
 });*/
-
-Route::get('/posts/{post}', function (Post $post) {
-    $post->load('user')->loadCount('comments');
-    return new PostResource($post);
-});
+//
+//Route::get('/posts/{post}', function (Post $post) {
+//    $post->load('user')->loadCount('comments');
+//    return new PostResource($post);
+//});
 
 Route::get('/posts/{post}/', function (Post $post) {
     $post->load(['user', 'comments'])->loadCount('comments');
