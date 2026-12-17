@@ -44,6 +44,7 @@ Route::post("/posts/{post}/comments", function (Post $post, Request $request) {
         'body' => 'required|string|max:500'
     ]);
     $post->comments()->create($validated);
+    $post->load('user', 'comments')->loadCount('comments');
     return (new PostResource($post))->response()->setStatusCode(201);
 
 })->middleware('auth:sanctum');
